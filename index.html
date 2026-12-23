@@ -42,6 +42,8 @@ a{color:var(--yel)}
 </style>
 <header class="head wrap">
   <div class="k">Muscolo</div>
+  <button type="button" class="help" id="helpBtn" aria-label="Guida dell'app">?</button>
+  <style>.head{position:relative}.help{position:absolute;right:16px;top:calc(12px + env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;background:var(--card);border:2px solid var(--line);font:800 20px "Barlow Condensed",sans-serif;color:var(--yel)}</style>
   <h1 id="ptitle">Calendario</h1>
 </header>
 
@@ -267,6 +269,7 @@ a{color:var(--yel)}
       <ul class="log" id="blog"></ul>
     </div>
   </div>
+  <div class="card"><h2>Guida</h2><p class="muted" style="margin:0 0 10px;font-size:15px">Come funziona Muscolo, in sei schermate.</p><button class="btn2" type="button" id="helpBtn2">Rivedi la guida</button></div>
   <div class="card" id="bkCard"><h2>Backup dei dati</h2>
     <p class="muted" style="margin:0;font-size:15px">I tuoi dati restano solo su questo telefono. Ogni tanto scarica un backup: ti serve se cambi telefono o cancelli i dati del browser.</p>
     <div class="row" style="margin-top:10px"><button class="btn" type="button" id="bkOut">Scarica backup</button><label class="btn2" style="display:inline-flex;align-items:center;cursor:pointer">Ripristina<input type="file" id="bkIn" accept="application/json,.json" style="display:none"></label></div>
@@ -322,6 +325,36 @@ body.t{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
   <button type="button" data-v="lib"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M7 11l5-1 5 1M9 21l3-6 3 6"/></svg>Esercizi</button>
   <button type="button" data-v="prof"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profilo</button>
 </nav>
+
+<!-- BENVENUTO -->
+<style>
+.ob{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 0 calc(16px + env(safe-area-inset-bottom))}
+.ob .top{display:flex;justify-content:space-between;align-items:center;padding:0 16px;max-width:720px;width:100%;margin:0 auto}
+.ob .top .k{font:800 17px "Barlow Condensed",sans-serif;color:var(--yel)}
+.ob .skip{color:var(--gray);font-weight:600;padding:0 8px}
+.slides{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;overflow-y:auto;padding:8px 20px}
+.slide>div{max-width:620px;margin:0 auto}
+.slide .art{background:var(--card);border-radius:24px;overflow:hidden;margin-bottom:16px}
+.slide .art svg{display:block;width:100%;aspect-ratio:260/232;max-height:38vh}
+.slide h2{font-size:clamp(34px,9vw,46px);margin:0 0 8px}
+.slide h2 em{font-style:normal;color:var(--yel)}
+.slide p{margin:0 0 10px;font-size:17px}
+.slide ol,.slide ul{margin:0;padding-left:22px;font-size:16px}.slide li{padding:4px 0}
+.slide li b{color:var(--yel)}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--vio);color:#fff;font-weight:800;display:grid;place-items:center}
+.obnav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px 0;max-width:660px;width:100%;margin:0 auto}
+.dots{display:flex;gap:8px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--yel);width:24px;border-radius:9px}
+.obnav .btn2{min-width:56px}
+</style>
+<div class="ob" id="ob" role="dialog" aria-modal="true" aria-label="Guida di Muscolo" hidden>
+  <div class="top"><span class="k">Muscolo · guida</span><button type="button" class="skip" id="obSkip">Salta</button></div>
+  <div class="slides" id="obSlides"></div>
+  <div class="obnav"><button type="button" class="btn2" id="obPrev" aria-label="Indietro">‹</button><div class="dots" id="obDots"></div><button type="button" class="btn" id="obNext">Avanti</button></div>
+</div>
 
 <script>
 {
@@ -557,7 +590,7 @@ pl:{d:3.5,pr:{mat:1},A:{h:[111,177],t:-15,a:[[184,197]],f:[[50,194]],ff:[100,100
 hh:{d:3.5,pr:{mat:1},A:{h:[140,185],t:190,a:[[40,168]],f:[[214,168]],ff:[-60,-60]},B:{h:[140,185],t:194,a:[[40,162]],f:[[214,162]],ff:[-60,-60]}},
 al:{fr:1,pr:{db:1},A:{h:[130,111],t:-90,aj:[[100,96],[80,84]],f:[[121,192],[139,192]]},B:{h:[130,111],t:-90,aj:[[184,176],[-4,4]],f:[[121,192],[139,192]]}},
 spl:{fr:1,d:3,pr:{mat:1},A:{h:[118,178],t:-12,aj:[[-92,-92],[92,10]],ak:[1,.75],f:[[38,190],[38,183]]},B:{h:[118,164],t:-19,aj:[[-92,-92],[96,10]],ak:[1,.75],f:[[38,190],[38,183]]}}};
-const C={skin:"#F4C49C",skin2:"#D49F79",shirt:"#8B5CF6",shirt2:"#6534D6",short:"#211B2A",short2:"#0E0B12",shoe:"#FFD23F",shoe2:"#D8AB22",sole:"#F4F0F8",hair:"#3A2416",iron:"#2B2733",rim:"#6E6680",steel:"#B9B3C6",wood:"#4A3F5A"};
+const C={skin:"#E9B086",skin2:"#B97A55",skinS:"#B8764E",skinS2:"#8A5536",shirt:"#7C3AED",shirt2:"#4C1D95",shirtS:"#5B21B6",short:"#24202B",short2:"#0E0B12",shortS:"#0E0B12",shoe:"#FFD23F",shoe2:"#C99A12",shoeS:"#D9A514",sole:"#F4F0F8",hair:"#2A1A10",iron:"#2B2733",rim:"#6E6680",steel:"#B9B3C6",wood:"#4A3F5A",ink:"#0E0810"};
 const NS="http://www.w3.org/2000/svg";
 const mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);par&&par.appendChild(e);return e};
 const R=Math.PI/180,dirv=a=>[Math.cos(a*R),Math.sin(a*R)],ang=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])/R;
@@ -574,7 +607,11 @@ function makeFig(svg,id){
   const an=ANIM[id]||ANIM.pu,p=an.pr||{},FR=!!an.fr;svg.setAttribute("viewBox","0 -22 260 232");svg.textContent="";
   const pa=(f,par,x)=>mk("path",{fill:f,...(x||{})},par),ci=(r,f,par,x)=>mk("circle",{r,fill:f,...(x||{})},par);
   // scena
-  mk("rect",{x:0,y:201,width:260,height:9,fill:"#1D1724"},svg);mk("line",{x1:0,y1:201,x2:260,y2:201,stroke:"#3A3046","stroke-width":2},svg);
+  // muro di mattoni e marciapiede
+  mk("rect",{x:0,y:-22,width:260,height:223,fill:"#18121F"},svg);
+  {let d="";for(let r=0,y=-8;y<200;y+=14,r++){d+=`M0 ${y}H260`;for(let x=(r%2)*16;x<260;x+=32)d+=`M${x} ${y}v-14`}mk("path",{d,stroke:"#241B2E","stroke-width":2,fill:"none"},svg)}
+  mk("rect",{x:198,y:4,width:46,height:9,rx:4.5,fill:"none",stroke:"#FFD23F","stroke-width":2.5,opacity:.55},svg);mk("rect",{x:16,y:30,width:9,height:44,rx:4.5,fill:"none",stroke:"#8B5CF6","stroke-width":2.5,opacity:.5},svg);
+  mk("rect",{x:0,y:201,width:260,height:9,fill:"#2A2333"},svg);mk("line",{x1:0,y1:201,x2:260,y2:201,stroke:"#0E0810","stroke-width":2.5},svg);
   const shadow=mk("ellipse",{ry:4,fill:"#000",opacity:.45},svg);
   if(p.mat)mk("rect",{x:34,y:195,width:194,height:6,rx:3,fill:"#5B21B6"},svg);
   if(p.pull){for(const x of[64,196]){mk("rect",{x:x-3,y:20,width:6,height:181,rx:3,fill:C.rim},svg);mk("rect",{x:x-16,y:196,width:32,height:5,rx:2,fill:C.rim},svg)}mk("rect",{x:56,y:25.5,width:148,height:5,rx:2.5,fill:C.steel},svg)}
@@ -583,28 +620,32 @@ function makeFig(svg,id){
   const plate=(par)=>{const g=mk("g",{},par);ci(20,C.iron,g,{stroke:C.rim,"stroke-width":2.5});ci(12,"none",g,{stroke:"#403A4A","stroke-width":2});ci(4.5,C.steel,g);return g};
   const dbell=(par,c)=>{const g=mk("g",{},par);mk("rect",{x:-7,y:-7,width:14,height:14,rx:4,fill:C.iron,stroke:c||C.rim,"stroke-width":2},g);ci(2.5,C.steel,g);return g};
   const back=p.bar==="back"?plate(svg):null;
-  const OL={stroke:"#1A1023","stroke-width":1.5,"stroke-linejoin":"round"};
-  const mkLeg=(sk,sh,so,shoe)=>({so:pa(so,null,OL),th:pa(sk,null,OL),sh:pa(sk,null,OL),shoe:pa(shoe,null,OL),sole:pa(C.sole,null,{...OL,"stroke-width":1}),sk,shC:so});
-  const mkArm=(sk,sl)=>({ua:pa(sk,null,OL),fa:pa(sk,null,OL),sl:pa(sl,null,OL),hand:ci(4.3,sk,null,OL)});
+  const OL={stroke:C.ink,"stroke-width":2.4,"stroke-linejoin":"round"};
+  const mkLeg=(sk,skS,so,shoe)=>({so:pa(so,null,OL),th:pa(sk,null,OL),thS:pa(skS),sh:pa(sk,null,OL),shS:pa(skS),shoe:pa(shoe,null,OL),sole:pa(C.sole,null,{...OL,"stroke-width":1.4}),sk,shC:so});
+  const mkArm=(sk,skS,sl)=>({ua:pa(sk,null,OL),uaS:pa(skS),fa:pa(sk,null,OL),faS:pa(skS),sl:pa(sl,null,OL),hand:ci(5,sk,null,OL)});
+  // ombra netta da fumetto: striscia più scura sul lato in ombra (sotto e dietro)
+  const shadeCap=(a,b,r1,r2)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||.01;let n=[-dy/L,dx/L];const sc=n[1]+(FR?0:-n[0]*.6);if(sc<0)n=[-n[0],-n[1]];
+    return cap(vadd(a,n,r1*.42),vadd(b,n,r2*.42),r1*.5,r2*.5)};
   const G=mk("g",{},svg);
   const put=(o)=>{for(const k of["so","th","sh","shoe","sole","ua","sl","fa","hand"])if(o[k]&&!o[k].parentNode)G.appendChild(o[k])};
   // parti (ordine di disegno)
-  const far={leg:mkLeg(C.skin2,0,C.short2,C.shoe2),arm:mkArm(C.skin2,C.shirt2)};
-  const near={leg:mkLeg(C.skin,0,C.short,C.shoe),arm:mkArm(C.skin,C.shirt)};
+  const far={leg:mkLeg(C.skin2,C.skinS2,C.short2,C.shoe2),arm:mkArm(C.skin2,C.skinS2,C.shirt2)};
+  const near={leg:mkLeg(C.skin,C.skinS,C.short,C.shoe),arm:mkArm(C.skin,C.skinS,C.shirt)};
+  const LEGK=["th","thS","sh","shS","shoe","sole"],ARMK=["ua","uaS","sl","fa","faS","hand"];
   let parts={};
   if(!FR){
-    for(const k of["th","sh","shoe","sole"])G.appendChild(far.leg[k]);G.appendChild(far.leg.so);
-    for(const k of["ua","sl","fa","hand"])G.appendChild(far.arm[k]);
-  }else{for(const L of[far.leg,near.leg])for(const k of["th","sh","shoe","sole","so"])G.appendChild(L[k]);}
+    for(const k of LEGK)G.appendChild(far.leg[k]);G.appendChild(far.leg.so);
+    for(const k of ARMK)G.appendChild(far.arm[k]);
+  }else{for(const L of[far.leg,near.leg])for(const k of[...LEGK,"so"])G.appendChild(L[k]);}
   const dbF=p.db&&p.db!=="near"?dbell(G,"#4A4458"):null;
-  parts.neck=pa(C.skin2,G,OL);parts.glute=ci(11.5,C.short,G,OL);parts.torso=pa(C.shirt,G,OL);parts.shade=pa(C.shirt2,G);parts.chest=pa("none",G,{stroke:"#1A1023","stroke-width":1.2,"stroke-linecap":"round",opacity:.55});
-  const LN={fill:"none",stroke:"#1A1023","stroke-linecap":"round"};
-  const hp={head:pa(C.skin,G,OL),ear:pa(C.skin,G,{...OL,"stroke-width":1.1}),hair:pa(C.hair,G,{...OL,"stroke-width":1.3}),shine:pa("#7A55B0",G),band:pa(C.shoe,G,{...OL,"stroke-width":1.1}),
-    w1:pa("#FFFFFF",G,{...OL,"stroke-width":.9}),i1:pa("#3B1766",G),h1:pa("#FFFFFF",G),w2:pa("#FFFFFF",G,{...OL,"stroke-width":.9}),i2:pa("#3B1766",G),h2:pa("#FFFFFF",G),
-    l1:pa("none",G,{...LN,"stroke-width":1.9}),l2:pa("none",G,{...LN,"stroke-width":1.9}),b1:pa("none",G,{...LN,"stroke-width":1.9}),b2:pa("none",G,{...LN,"stroke-width":1.9}),mouth:pa("none",G,{...LN,"stroke-width":1.2}),nose:pa("none",G,{...LN,"stroke-width":1})};
+  parts.neck=pa(C.skinS,G,OL);parts.glute=ci(12,C.short,G,OL);parts.torso=pa(C.shirt,G,OL);parts.shade=pa(C.shirtS,G);parts.chest=pa("none",G,{stroke:C.ink,"stroke-width":1.8,"stroke-linecap":"round",opacity:.75});
+  const LN={fill:"none",stroke:C.ink,"stroke-linecap":"round"};
+  const hp={head:pa(C.skin,G,OL),jaw:pa(C.skinS,G),ear:pa(C.skin,G,{...OL,"stroke-width":1.6}),hair:pa(C.hair,G,{...OL,"stroke-width":2}),shine:pa("#5A3A2A",G),band:pa(C.shoe,G,{...OL,"stroke-width":1.6}),
+    w1:pa("#FFFFFF",G),i1:pa(C.ink,G),h1:pa("#FFFFFF",G),w2:pa("#FFFFFF",G),i2:pa(C.ink,G),h2:pa("#FFFFFF",G),
+    l1:pa("none",G,{...LN,"stroke-width":1.8}),l2:pa("none",G,{...LN,"stroke-width":1.8}),b1:pa("none",G,{...LN,"stroke-width":2.8}),b2:pa("none",G,{...LN,"stroke-width":2.8}),mouth:pa("none",G,{...LN,"stroke-width":1.6}),nose:pa("none",G,{...LN,"stroke-width":1.4})};
   const strapG=mk("g",{},G);const straps=p.trx?[0,1].map(()=>mk("line",{stroke:C.shoe,"stroke-width":3,"stroke-linecap":"round"},strapG)):[];const hnd=p.trx?[0,1].map(()=>mk("line",{stroke:"#0B0B0B","stroke-width":5,"stroke-linecap":"round"},strapG)):[];
-  if(!FR){for(const k of["th","sh","shoe","sole"])G.appendChild(near.leg[k]);G.appendChild(near.leg.so)}
-  for(const L of FR?[far.arm,near.arm]:[near.arm])for(const k of["ua","sl","fa","hand"])G.appendChild(L[k]);
+  if(!FR){for(const k of LEGK)G.appendChild(near.leg[k]);G.appendChild(near.leg.so)}
+  for(const L of FR?[far.arm,near.arm]:[near.arm])for(const k of ARMK)G.appendChild(L[k]);
   const fb=p.bar&&p.bar!=="back"?plate(G):null,dbN=p.db?dbell(G):null;
   const gob=p.gob?(()=>{const g=mk("g",{},G);mk("rect",{x:-12,y:-8,width:24,height:16,rx:6,fill:C.iron,stroke:C.rim,"stroke-width":2},g);mk("rect",{x:-3,y:-8,width:6,height:16,fill:C.steel},g);return g})():null;
   // pose dei fotogrammi chiave
@@ -626,27 +667,30 @@ function makeFig(svg,id){
     if(a.tg&&b.tg&&(same(a.tg,b.tg)||an.lin))return ik(root,lp(a.tg,b.tg,u),l1*k,l2*k,kind==="arm"?es:-1);
     return fk(root,la(a.u,b.u,u),la(a.f,b.f,u),l1*k,l2*k)}
   const S=(e,d)=>e.setAttribute("d",d),P=(e,c)=>{e.setAttribute("cx",f1(c[0]));e.setAttribute("cy",f1(c[1]))},T=(g,c)=>g.setAttribute("transform",`translate(${f1(c[0])} ${f1(c[1])})`);
-  function drawLeg(L,hip,j,end,fa,far){S(L.th,cap(hip,j,8.5,6.2));S(L.sh,cap(j,end,6,4.2));
-    const v=FR?curPP:dirv(fa),heel=vadd(end,v,FR?-6:-3),toe=vadd(end,v,FR?6:12),nrm=[-v[1],v[0]];S(L.shoe,cap(heel,toe,5,4.2));S(L.sole,cap(vadd(heel,nrm,4),vadd(toe,nrm,3.4),1.7,1.5));S(L.so,cap(hip,mid(hip,j,.52),10,8.6))}
-  function drawArm(L,sh,e,w){S(L.ua,cap(sh,e,5.6,4.3));S(L.fa,cap(e,w,4.4,3.3));S(L.sl,cap(sh,mid(sh,e,.45),7,6));P(L.hand,w)}
+  function drawLeg(L,hip,j,end,fa,far){S(L.th,cap(hip,j,10,7));S(L.thS,shadeCap(hip,j,10,7));S(L.sh,cap(j,end,7.2,4.8));S(L.shS,shadeCap(j,end,7.2,4.8));
+    const v=FR?curPP:dirv(fa),heel=vadd(end,v,FR?-6:-3),toe=vadd(end,v,FR?6:13),nrm=[-v[1],v[0]];S(L.shoe,cap(heel,toe,5.6,4.6));S(L.sole,cap(vadd(heel,nrm,4.6),vadd(toe,nrm,3.8),1.9,1.7));S(L.so,cap(hip,mid(hip,j,.5),11.4,9.6))}
+  function drawArm(L,sh,e,w){S(L.ua,cap(sh,e,7,5.2));S(L.uaS,shadeCap(sh,e,7,5.2));S(L.fa,cap(e,w,5.6,4.2));S(L.faS,shadeCap(e,w,5.6,4.2));S(L.sl,cap(sh,mid(sh,e,.4),8.6,7.6));P(L.hand,w)}
   // testa manga: coordinate locali (x verso il viso, y verso l'alto)
   const pt=(o,d,pp,x,y)=>{const a=vadd(vadd(o,pp,x),d,y);return f1(a[0])+" "+f1(a[1])};
   const poly=(o,d,pp,ps)=>"M"+ps.map(([x,y])=>pt(o,d,pp,x,y)).join("L")+"Z";
   const line=(o,d,pp,ps)=>"M"+ps.map(([x,y])=>pt(o,d,pp,x,y)).join("L");
   const ell=(cx,cy,rx,ry,n=14)=>Array.from({length:n},(_,i)=>{const a=i/n*2*Math.PI;return[cx+rx*Math.cos(a),cy+ry*Math.sin(a)]});
   const arc=(cx,cy,r,a0,a1,n)=>Array.from({length:n+1},(_,i)=>{const a=(a0+(a1-a0)*i/n)*R;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]});
-  const HEAD=FR?{head:[...arc(0,2,12,165,15,12),[11.5,-3],[7,-10],[0,-12.5],[-7,-10],[-11.5,-3]],
-      hair:[[-12.6,-1],[-15.5,6],[-12.2,8],[-14.5,14],[-8,13.5],[-6.5,19.5],[-1.5,15],[2,21],[5,15],[10.5,18.5],[9.5,12.5],[15,8.5],[12.5,5],[13,-1.5],[10,3.5],[6,6.5],[3.5,3.8],[1,7],[-2,4],[-5,6.5],[-9.5,3.5]],
-      shine:[[-4,16],[3,15.6],[0,13.6]],band:[[-12.4,5.4],[12.4,5.4],[12.6,2.2],[-12.6,2.2]],
-      eyes:[[-4.6,.4],[4.6,.4]],brows:[[[-7.6,5.4],[-2.3,4.6]],[[2.3,4.6],[7.6,5.4]]],lash:[[[-7.2,3.6],[-2.2,3.9]],[[2.2,3.9],[7.2,3.6]]],mouth:[[-1.6,-7.3],[1.6,-7.3]],nose:[[0,-1.5],[.8,-3.2]],ear:null}
-    :{head:[...arc(0,2,12,205,-15,14),[10.5,-5],[7.5,-10.5],[3,-12],[-3,-10.5],[-8,-6]],
-      hair:[[-12.5,-3],[-17.5,1],[-13,4],[-18,9.5],[-11.5,10.5],[-13.5,17],[-6,14],[-3,20.5],[1.5,14.5],[8,19],[8,12.5],[15.5,10],[10.5,7.5],[13,2.5],[7.5,5.5],[5,9],[0,8.5],[-4,6.5],[-7,1],[-9,-5]],
-      shine:[[-3,15],[4,14.6],[1,12.6]],band:[[-12.3,5.8],[12.2,4.7],[12.4,1.7],[-12.4,2.5]],
-      eyes:[[6.8,.6]],brows:[[[3.6,7.2],[10.4,5.6]]],lash:[[[3.9,4.4],[9.6,3.7]]],mouth:[[8.6,-6.8],[10.6,-6.1]],nose:[[12.3,-.5],[11,-2.6]],ear:[-1.6,-.6]};
+  // volto da fumetto picchiaduro: mascella squadrata, occhi stretti, sopracciglia basse e spesse
+  const HEAD=FR?{head:[...arc(0,2,11.5,165,15,12),[11,-3],[9.5,-9.5],[4.5,-12.8],[-4.5,-12.8],[-9.5,-9.5],[-11,-3]],
+      jaw:[[-10.5,-4],[-4,-6],[0,-5],[4,-6],[10.5,-4],[9.5,-9.5],[4.5,-12.8],[-4.5,-12.8],[-9.5,-9.5]],
+      hair:[[-11.8,-1],[-14.5,5],[-11.5,7],[-13.5,12],[-7.5,12],[-6,17],[-1.5,13.2],[2,18],[5,13],[10,15.5],[9.5,11],[13.5,6.5],[11.5,4.5],[12,-1.5],[9,3.2],[5,5],[2,3],[-1.5,5],[-5,3.2],[-9,3.5]],
+      shine:[[-4,14],[3,13.6],[0,12]],band:[[-11.9,5],[11.9,5],[12.1,1.6],[-12.1,1.6]],
+      eyes:[[-4.5,-.4],[4.5,-.4]],brows:[[[-8,1.9],[-2,.9]],[[2,.9],[8,1.9]]],lash:[[[-6.4,.9],[-2.6,.7]],[[2.6,.7],[6.4,.9]]],mouth:[[-2.4,-8.2],[2.4,-8]],nose:[[0,-1],[1,-4.6],[-.4,-4.8]],ear:null}
+    :{head:[...arc(0,2,11.5,205,-10,14),[10.8,-4],[10.4,-9.5],[6.5,-12.8],[-1.5,-12.4],[-8,-7.5]],
+      jaw:[[-2,-5],[10.8,-4],[10.4,-9.5],[6.5,-12.8],[-1.5,-12.4],[-8,-7.5]],
+      hair:[[-11.6,-2],[-16,3],[-12.2,5],[-16.5,10],[-10.5,11],[-11.5,16],[-5,13.4],[-1.5,17.5],[3,13.2],[8.5,15.2],[8.8,10.8],[13.4,8.4],[9.6,6.3],[5,8.3],[0,7.8],[-5,5.8],[-8,0],[-9,-4]],
+      shine:[[-3,13.5],[3.5,13],[.5,11.5]],band:[[-11.9,5.6],[11.6,4.6],[11.8,1.4],[-12,2.2]],
+      eyes:[[6.9,-.2]],brows:[[[3.4,2.6],[10.8,1.6]]],lash:[[[4.6,1.2],[9.2,.9]]],mouth:[[7.6,-8.2],[10.8,-7.8]],nose:[[11.4,1],[13,-3.2],[10.8,-3.6]],ear:[-1.8,-.8]};
   function drawHead(o,d,pp){const H=HEAD,Q=(e,ps)=>S(e,poly(o,d,pp,ps)),Ln=(e,ps)=>S(e,line(o,d,pp,ps));
-    Q(hp.head,H.head);if(H.ear)Q(hp.ear,ell(H.ear[0],H.ear[1],2.2,3,10));else hp.ear.setAttribute("d","");
+    Q(hp.head,H.head);Q(hp.jaw,H.jaw);if(H.ear)Q(hp.ear,ell(H.ear[0],H.ear[1],2.4,3.2,10));else hp.ear.setAttribute("d","");
     Q(hp.hair,H.hair);Q(hp.shine,H.shine);Q(hp.band,H.band);
-    H.eyes.forEach(([x,y],k)=>{Q(k?hp.w2:hp.w1,ell(x,y,2.5,3.6));Q(k?hp.i2:hp.i1,ell(x+(FR?0:.8),y-.3,1.6,2.6));Q(k?hp.h2:hp.h1,ell(x+(FR?.5:1.2),y+1.2,.7,.85,8))});
+    H.eyes.forEach(([x,y],k)=>{Q(k?hp.w2:hp.w1,ell(x,y,2.1,1.5));Q(k?hp.i2:hp.i1,ell(x+(FR?0:.7),y-.1,1,1.3));Q(k?hp.h2:hp.h1,ell(x+(FR?.3:1),y+.4,.3,.3,6))});
     if(H.eyes.length<2)for(const e of[hp.w2,hp.i2,hp.h2,hp.l2,hp.b2])e.setAttribute("d","");
     H.lash.forEach((ps,k)=>Ln(k?hp.l2:hp.l1,ps));H.brows.forEach((ps,k)=>Ln(k?hp.b2:hp.b1,ps));Ln(hp.mouth,H.mouth);Ln(hp.nose,H.nose)}
   function draw(u){
@@ -655,9 +699,9 @@ function makeFig(svg,id){
     const order=FR?[[far,0],[near,1]]:[[far,0],[near,1]];
     for(const[o,i]of order){drawLeg(o.leg,rt.hip[i],legs[i][0],legs[i][1],footA(i,u)+(FR?(i?20:160)*0:0));drawArm(o.arm,rt.sh[i],arms[i][0],arms[i][1])}
     const neck0=vadd(h,d,40),hd=vadd(h,d,63);S(parts.neck,cap(neck0,vadd(h,d,56),4.4,4));
-    S(parts.torso,cap(vadd(h,d,2),vadd(h,d,40),FR?12.5:10.5,FR?16.5:14));
-    if(FR){S(parts.shade,cap(vadd(vadd(h,d,6),pp,-8),vadd(vadd(h,d,36),pp,-11),3,4));S(parts.chest,`M${pt(h,d,pp,-9,31)}Q${pt(h,d,pp,-4,27)} ${pt(h,d,pp,0,30)}Q${pt(h,d,pp,4,27)} ${pt(h,d,pp,9,31)}M${pt(h,d,pp,0,24)}L${pt(h,d,pp,0,10)}`)}
-    else{S(parts.shade,cap(vadd(vadd(h,d,6),pp,-6),vadd(vadd(h,d,37),pp,-8),3.5,4.5));S(parts.chest,`M${pt(h,d,pp,3,33)}Q${pt(h,d,pp,12,30)} ${pt(h,d,pp,10,22)}`)}
+    S(parts.torso,cap(vadd(h,d,2),vadd(h,d,40),FR?13.5:11.5,FR?18.5:16));
+    if(FR){S(parts.shade,cap(vadd(vadd(h,d,6),pp,-9),vadd(vadd(h,d,36),pp,-13),4,5.5));S(parts.chest,`M${pt(h,d,pp,-9,31)}Q${pt(h,d,pp,-4,27)} ${pt(h,d,pp,0,30)}Q${pt(h,d,pp,4,27)} ${pt(h,d,pp,9,31)}M${pt(h,d,pp,0,24)}L${pt(h,d,pp,0,10)}`)}
+    else{S(parts.shade,cap(vadd(vadd(h,d,5),pp,-6.5),vadd(vadd(h,d,37),pp,-9),5,7));S(parts.chest,`M${pt(h,d,pp,4,35)}Q${pt(h,d,pp,15,31)} ${pt(h,d,pp,12,22)}M${pt(h,d,pp,9,17)}L${pt(h,d,pp,11,9)}`)}
     P(parts.glute,FR?h:vadd(vadd(h,pp,-3),d,2));
     drawHead(hd,d,pp);
     const hm=mid(arms[0][1],arms[1][1],.5);
@@ -905,6 +949,31 @@ $("bkIn").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)re
     for(const k in KEYS)if(Array.isArray(j[k])){const ids=new Set(j[k].map(r=>r.id));D[k]=j[k].concat(D[k].filter(r=>!ids.has(r.id)));lsSet(KEYS[k],D[k]);n+=j[k].length}
     $("bkMsg").textContent="Ripristinati "+n+" elementi.";render()}catch(err){$("bkMsg").textContent="Questo file non è un backup dell'app."}
   e.target.value=""});
+/* ---------- guida (benvenuto) ---------- */
+const OB_KEY="muscolo-guida",onClaude=!!window.claude,standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const OBS=[
+ {fig:"sq",h:"Benvenuto in <em>Muscolo</em>",b:`<p>Il tuo allenamento a casa che cambia ogni volta: tre sedute a settimana, lunedì, mercoledì e venerdì, con bilanciere, manubri, sbarra e TRX.</p><p class="muted">Ti spiego tutto in poche schermate. Le ritrovi quando vuoi dal punto di domanda in alto.</p>`},
+ onClaude?null:{img:true,h:"Mettila nella <em>schermata Home</em>",b:standalone?`<p><b>Fatto: Muscolo è già installata.</b> Si apre a schermo intero e funziona anche senza connessione.</p>`:`<ol class="steps"><li><span>Apri questa pagina con <b>Safari</b></span></li><li><span>Tocca <b>Condividi</b>, il quadrato con la freccia</span></li><li><span>Scegli <b>Aggiungi alla schermata Home</b></span></li></ol><p>Comparirà l'icona col bicipite. Da lì si apre a schermo intero e funziona anche senza connessione.</p>`+`<p class="muted">Quando l'app viene aggiornata, la nuova versione arriva da sola la volta dopo che la apri con la connessione.</p>`},
+ {fig:"tr",h:"<em>Calendario</em> e settimana",b:`<ul><li>I giorni <b>viola</b> sono in programma, quelli <b>gialli</b> li hai fatti.</li><li>La lettera sul giorno è lo stile della seduta: <b>I</b> ipertrofia, <b>F</b> forza, <b>D</b> densità.</li><li>Tocca un giorno per vedere i suoi esercizi.</li><li>In <b>Settimana</b> vedi i sette giorni con tutti gli esercizi in fila.</li></ul>`},
+ {fig:"fpd",h:"<em>Oggi</em> decidi tu",b:`<ul><li>Scegli <b>quanto tempo hai</b>: 15, 30 o 45 minuti. Con 15 è un circuito di fondamentali.</li><li>Scegli gli <b>attrezzi di oggi</b>: l'app usa solo quelli accesi.</li><li>Tocca un cerchio a ogni serie finita: parte il <b>timer di recupero</b>, con bip e vibrazione.</li><li><b>Cambia</b> sostituisce un esercizio che non ti va. Segna i <b>kg</b> e a fine seduta premi <b>Salva</b>.</li></ul>`},
+ {fig:"trw",h:"Le schede degli <em>esercizi</em>",b:`<p>In <b>Esercizi</b> trovi tutti i movimenti divisi per gruppo, ognuno con la sua animazione.</p><ul><li>Come si fa, passo per passo</li><li>L'errore da evitare</li><li>Il tuo ultimo carico e le varianti dello stesso movimento</li></ul><p class="muted">Puoi mettere in pausa l'animazione o rallentarla.</p>`},
+ {fig:"cu",h:"Il tuo <em>profilo</em>",b:`<ul><li><b>Misure</b>: peso, vita, braccio e altre, con il grafico nel tempo.</li><li><b>Massimali</b>: inserisci peso e ripetizioni, l'app stima il tuo massimo.</li><li><b>Pesistica</b>: come crescono i carichi, esercizio per esercizio.</li><li><b>Benchmark</b>: test da ripetere ogni 4 settimane.</li></ul>`+(onClaude?`<p>I dati sono legati al tuo account.</p>`:`<p><b>I dati restano solo su questo telefono.</b> Ogni tanto scarica un backup dal Profilo.</p>`)}
+].filter(Boolean);
+let obI=0;
+function obGo(i,smooth=true){obI=Math.max(0,Math.min(OBS.length-1,i));const s=$("obSlides");s.scrollTo({left:obI*s.clientWidth,behavior:smooth&&!RM?"smooth":"auto"});obMark()}
+function obMark(){$("obDots").innerHTML=OBS.map((_,k)=>`<i class="${k===obI?"on":""}"></i>`).join("");$("obPrev").style.visibility=obI?"visible":"hidden";$("obNext").textContent=obI===OBS.length-1?"Inizia":"Avanti";$("obSkip").style.visibility=obI===OBS.length-1?"hidden":"visible"}
+function openGuide(){const s=$("obSlides");
+  s.innerHTML=OBS.map((o,k)=>`<section class="slide" aria-label="${k+1} di ${OBS.length}"><div><div class="art">${o.img?`<img src="icon-512.png" alt="Icona di Muscolo" style="display:block;width:46%;margin:22px auto;border-radius:22%">`:`<svg data-ob="${o.fig}" aria-hidden="true"></svg>`}</div><h2>${o.h}</h2>${o.b}</div></section>`).join("");
+  $("ob").hidden=false;document.body.style.overflow="hidden";s.querySelectorAll("svg[data-ob]").forEach(v=>animate(v,v.dataset.ob));obI=0;s.scrollLeft=0;obMark();$("obNext").focus()}
+function closeGuide(){$("ob").hidden=true;document.body.style.overflow="";unmount($("ob"));$("obSlides").textContent="";try{localStorage.setItem(OB_KEY,"1")}catch(e){}}
+$("obSlides").addEventListener("scroll",()=>{const s=$("obSlides"),i=Math.round(s.scrollLeft/Math.max(1,s.clientWidth));if(i!==obI){obI=i;obMark()}},{passive:true});
+$("obNext").addEventListener("click",()=>obI===OBS.length-1?closeGuide():obGo(obI+1));
+$("obPrev").addEventListener("click",()=>obGo(obI-1));
+$("obSkip").addEventListener("click",closeGuide);
+$("ob").addEventListener("keydown",e=>{if(e.key==="ArrowRight")obGo(obI+1);else if(e.key==="ArrowLeft")obGo(obI-1);else if(e.key==="Escape")closeGuide()});
+$("helpBtn").addEventListener("click",openGuide);$("helpBtn2").addEventListener("click",openGuide);
+let seen=false;try{seen=!!localStorage.getItem(OB_KEY)}catch(e){seen=true}
+if(!seen)setTimeout(openGuide,300);
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 try{navigator.storage?.persist?.()}catch(e){}
 const hot=window.claude?.hot;hot?.ready?hot.ready(boot):boot(hot?.data??{});

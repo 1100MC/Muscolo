@@ -341,6 +341,7 @@ body.t{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
 .slide h2{font-size:clamp(34px,9vw,46px);margin:0 0 8px}
 .slide h2 em{font-style:normal;color:var(--yel)}
 .slide p{margin:0 0 10px;font-size:17px}
+.slide p.intro{font-size:19px;line-height:1.45;margin-bottom:14px}
 .slide ol,.slide ul{margin:0;padding-left:22px;font-size:16px}.slide li{padding:4px 0}
 .slide li b{color:var(--yel)}
 .steps{counter-reset:s;list-style:none;padding:0!important}
@@ -950,8 +951,9 @@ $("bkIn").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)re
     $("bkMsg").textContent="Ripristinati "+n+" elementi.";render()}catch(err){$("bkMsg").textContent="Questo file non è un backup dell'app."}
   e.target.value=""});
 /* ---------- guida (benvenuto) ---------- */
-const OB_KEY="muscolo-guida",onClaude=!!window.claude,standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const OB_KEY="muscolo-guida-2",onClaude=!!window.claude,standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const OBS=[
+ {img:true,h:"<em>Ciao.</em>",b:`<p class="intro">Oggi non ti sentivi molto vichingo e il tuo riflesso allo specchio non è stato clemente come il tuo ricordo di gioventù?</p><p class="intro">Con questa app potrai recuperare la forma fisica che meriti. Ma dovrai usarla: non è sufficiente averla solo sul telefono.</p><p class="intro">Te la regalo, perché la gioia deve essere gratuita.</p><p class="intro">Se poi deciderai che ne è valsa la pena e il conto in banca è lievitato grazie ai tuoi addominali, allora sì, potrai condividere con me questa tua nuova ricchezza.</p>`},
  {fig:"sq",h:"Benvenuto in <em>Muscolo</em>",b:`<p>Il tuo allenamento a casa che cambia ogni volta: tre sedute a settimana, lunedì, mercoledì e venerdì, con bilanciere, manubri, sbarra e TRX.</p><p class="muted">Ti spiego tutto in poche schermate. Le ritrovi quando vuoi dal punto di domanda in alto.</p>`},
  onClaude?null:{img:true,h:"Mettila nella <em>schermata Home</em>",b:standalone?`<p><b>Fatto: Muscolo è già installata.</b> Si apre a schermo intero e funziona anche senza connessione.</p>`:`<ol class="steps"><li><span>Apri questa pagina con <b>Safari</b></span></li><li><span>Tocca <b>Condividi</b>, il quadrato con la freccia</span></li><li><span>Scegli <b>Aggiungi alla schermata Home</b></span></li></ol><p>Comparirà l'icona col bicipite. Da lì si apre a schermo intero e funziona anche senza connessione.</p>`+`<p class="muted">Quando l'app viene aggiornata, la nuova versione arriva da sola la volta dopo che la apri con la connessione.</p>`},
  {fig:"tr",h:"<em>Calendario</em> e settimana",b:`<ul><li>I giorni <b>viola</b> sono in programma, quelli <b>gialli</b> li hai fatti.</li><li>La lettera sul giorno è lo stile della seduta: <b>I</b> ipertrofia, <b>F</b> forza, <b>D</b> densità.</li><li>Tocca un giorno per vedere i suoi esercizi.</li><li>In <b>Settimana</b> vedi i sette giorni con tutti gli esercizi in fila.</li></ul>`},
@@ -963,7 +965,7 @@ let obI=0;
 function obGo(i,smooth=true){obI=Math.max(0,Math.min(OBS.length-1,i));const s=$("obSlides");s.scrollTo({left:obI*s.clientWidth,behavior:smooth&&!RM?"smooth":"auto"});obMark()}
 function obMark(){$("obDots").innerHTML=OBS.map((_,k)=>`<i class="${k===obI?"on":""}"></i>`).join("");$("obPrev").style.visibility=obI?"visible":"hidden";$("obNext").textContent=obI===OBS.length-1?"Inizia":"Avanti";$("obSkip").style.visibility=obI===OBS.length-1?"hidden":"visible"}
 function openGuide(){const s=$("obSlides");
-  s.innerHTML=OBS.map((o,k)=>`<section class="slide" aria-label="${k+1} di ${OBS.length}"><div><div class="art">${o.img?`<img src="icon-512.png" alt="Icona di Muscolo" style="display:block;width:46%;margin:22px auto;border-radius:22%">`:`<svg data-ob="${o.fig}" aria-hidden="true"></svg>`}</div><h2>${o.h}</h2>${o.b}</div></section>`).join("");
+  s.innerHTML=OBS.map((o,k)=>`<section class="slide" aria-label="${k+1} di ${OBS.length}"><div><div class="art">${o.img?`<img src="icon-512.png" alt="Icona di Muscolo" style="display:block;width:${k?46:30}%;margin:${k?22:12}px auto;border-radius:22%">`:`<svg data-ob="${o.fig}" aria-hidden="true"></svg>`}</div><h2>${o.h}</h2>${o.b}</div></section>`).join("");
   $("ob").hidden=false;document.body.style.overflow="hidden";s.querySelectorAll("svg[data-ob]").forEach(v=>animate(v,v.dataset.ob));obI=0;s.scrollLeft=0;obMark();$("obNext").focus()}
 function closeGuide(){$("ob").hidden=true;document.body.style.overflow="";unmount($("ob"));$("obSlides").textContent="";try{localStorage.setItem(OB_KEY,"1")}catch(e){}}
 $("obSlides").addEventListener("scroll",()=>{const s=$("obSlides"),i=Math.round(s.scrollLeft/Math.max(1,s.clientWidth));if(i!==obI){obI=i;obMark()}},{passive:true});

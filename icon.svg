@@ -1,14 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="arm"><path id="armp" d="M60 300C70 250 120 225 165 240C180 192 228 166 272 180C302 192 318 222 318 255C322 240 325 220 322 200C318 185 316 175 318 165C300 150 298 112 322 94C332 80 350 78 360 86C370 74 388 74 398 84C410 76 428 82 432 98C446 116 444 150 425 168C415 175 405 178 398 180C425 220 440 270 430 320C422 360 400 392 365 400C300 420 200 425 140 410C90 400 55 360 60 300Z"/></clipPath>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="3.2" fill="#7C3AED"/></pattern>
+  </defs>
   <rect width="512" height="512" fill="#0C0A0F"/>
-  <circle cx="256" cy="262" r="206" fill="#5B21B6"/>
-  <circle cx="256" cy="262" r="206" fill="none" stroke="#8B5CF6" stroke-width="10"/>
-  <g fill="none" stroke="#FFD23F" stroke-width="12" stroke-linecap="round">
-    <path d="M62 150l34 22M48 232l40 4M440 330l-34-10M452 252l-40 2"/>
+  <!-- raggi da fumetto -->
+  <g transform="translate(256 270)">
+    <path d="M0 0L-60-330L60-330ZM0 0L330-60L330 60ZM0 0L60 330L-60 330ZM0 0L-330 60L-330-60ZM0 0L190-280L280-190ZM0 0L280 190L190 280ZM0 0L-190 280L-280 190ZM0 0L-280-190L-190-280Z" fill="#3B1670"/>
   </g>
-  <path d="M92 318C112 238 186 196 246 228C262 186 292 168 316 176L298 142C286 104 300 76 334 68C376 58 416 82 418 124C420 156 404 176 388 182L410 302C416 352 376 388 322 388L156 392C114 392 82 366 92 318Z" fill="#FFD23F" stroke="#0C0A0F" stroke-width="16" stroke-linejoin="round"/>
-  <path d="M246 228C256 254 252 278 238 298" fill="none" stroke="#0C0A0F" stroke-width="12" stroke-linecap="round"/>
-  <path d="M332 104c14-6 30-4 42 6M336 134c12-4 24-2 34 4" fill="none" stroke="#0C0A0F" stroke-width="10" stroke-linecap="round"/>
-  <path d="M150 262c20-26 50-38 78-30" fill="none" stroke="#FFF3B0" stroke-width="12" stroke-linecap="round"/>
-  <path d="M120 120l10 22 22 10-22 10-10 22-10-22-22-10 22-10z" fill="#FFD23F"/>
-  <path d="M400 410l7 15 15 7-15 7-7 15-7-15-15-7 15-7z" fill="#FFD23F"/>
+  <rect width="512" height="512" fill="url(#dots)" opacity=".35"/>
+  <circle cx="256" cy="262" r="178" fill="#5B21B6" stroke="#0E0810" stroke-width="12"/>
+  <circle cx="256" cy="262" r="178" fill="none" stroke="#FFD23F" stroke-width="6" stroke-dasharray="2 22" stroke-linecap="round" opacity=".8"/>
+  <!-- ombra a terra del braccio -->
+  <path d="M70 330C80 420 250 440 380 410C300 448 140 450 70 330Z" fill="#000" opacity=".35"/>
+  <!-- braccio: pelle base -->
+  <use href="#armp" fill="#E9B086"/>
+  <g clip-path="url(#arm)">
+    <!-- tricipite e lato in ombra -->
+    <path d="M60 335C150 360 260 356 318 292L334 300C326 372 260 410 140 412L40 420Z" fill="#B8764E"/>
+    <path d="M120 398C200 404 300 398 365 382C400 372 420 342 428 300L460 300L460 440L40 440Z" fill="#8A5536"/>
+    <!-- avambraccio interno in ombra -->
+    <path d="M316 258C332 232 336 202 330 172L348 176C356 214 350 262 334 304Z" fill="#B8764E"/>
+    <!-- deltoide in ombra -->
+    <path d="M60 300C64 262 100 238 150 240C132 268 128 312 140 352C100 350 62 336 60 300Z" fill="#CF9269"/>
+    <!-- luci -->
+    <path d="M192 222C224 190 268 190 294 214C262 206 230 214 202 240Z" fill="#F8D3AC"/>
+    <path d="M404 200C420 232 426 262 420 292C410 262 405 232 398 206Z" fill="#F8D3AC"/>
+    <path d="M330 100C350 86 385 84 408 96C385 92 352 96 336 110Z" fill="#F8D3AC"/>
+    <!-- vena -->
+    <path d="M382 332C394 292 388 252 400 214" fill="none" stroke="#8A5536" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- linee a china interne -->
+  <g fill="none" stroke="#0E0810" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M165 240C148 280 146 322 158 352" stroke-width="9"/>
+    <path d="M200 342C250 348 292 330 316 298" stroke-width="7"/>
+    <path d="M330 122C360 114 394 114 420 122M328 146C356 141 390 141 418 147" stroke-width="7"/>
+    <path d="M318 165C340 160 360 150 372 136" stroke-width="8"/>
+    <path d="M356 392C372 380 378 366 378 352" stroke-width="6"/>
+  </g>
+  <!-- polsino giallo -->
+  <path d="M313 170L402 184L399 208L317 196Z" fill="#FFD23F" stroke="#0E0810" stroke-width="9" stroke-linejoin="round"/>
+  <!-- contorno -->
+  <use href="#armp" fill="none" stroke="#0E0810" stroke-width="15" stroke-linejoin="round"/>
+  <!-- scintille -->
+  <path d="M96 116l12 26 26 12-26 12-12 26-12-26-26-12 26-12z" fill="#FFD23F" stroke="#0E0810" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M450 418l8 17 17 8-17 8-8 17-8-17-17-8 17-8z" fill="#FFD23F" stroke="#0E0810" stroke-width="4" stroke-linejoin="round"/>
 </svg>
